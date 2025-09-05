@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SYRAX SHOP</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }body {
+  background: linear-gradient(270deg, #0f2027, #203a43, #2c5364);
+  background-size: 600% 600%;
+  animation: backgroundShift 15s ease infinite;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+@keyframes backgroundShift {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+h1 {
+  font-size: 3rem;
+  margin-bottom: 40px;
+  animation: fadeInDown 1.5s ease;
+}
+
+@keyframes fadeInDown {
+  from {opacity: 0; transform: translateY(-50px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 0 15px rgba(255,255,255,0.1);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 1s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 60%);
+  transform: rotate(25deg);
+  animation: lightMove 6s linear infinite;
+}
+
+@keyframes lightMove {
+  0% {transform: rotate(25deg) translateX(-50%);}
+  50% {transform: rotate(25deg) translateX(50%);}
+  100% {transform: rotate(25deg) translateX(-50%);}
+}
+
+@keyframes fadeInUp {
+  from {opacity: 0; transform: translateY(50px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(255,255,255,0.3);
+}
+
+.card h2 {
+  margin-bottom: 15px;
+}
+
+.price {
+  font-size: 1.5rem;
+  margin-bottom: 15px;
+}
+
+button {
+  background: linear-gradient(45deg, #00c6ff, #0072ff);
+  border: none;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(0, 198, 255, 0.8);
+}
+
+footer {
+  margin-top: 50px;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+  </style>
+</head>
+<body>
+  <h1>✨ SYRAX SHOP ✨</h1>  <div class="cards">
+    <div class="card">
+      <h2>متجر سيلفر</h2>
+      <p class="price">5K كريديت</p>
+      <p>• منشن محدود<br>• خصائص أساسية</p>
+      <button onclick="buyPackage('سيلفر', '5K')">شراء</button>
+    </div><div class="card">
+  <h2>متجر بلاتينيوم</h2>
+  <p class="price">7K كريديت</p>
+  <p>• منشن أكثر<br>• خصائص إضافية</p>
+  <button onclick="buyPackage('بلاتينيوم', '7K')">شراء</button>
+</div>
+
+<div class="card">
+  <h2>متجر جولد</h2>
+  <p class="price">10K كريديت</p>
+  <p>• منشن يومي<br>• رتبة مميزة</p>
+  <button onclick="buyPackage('جولد', '10K')">شراء</button>
+</div>
+
+<div class="card">
+  <h2>متجر ألماس</h2>
+  <p class="price">15K كريديت</p>
+  <p>• منشن عالي<br>• خصائص VIP</p>
+  <button onclick="buyPackage('ألماس', '15K')">شراء</button>
+</div>
+
+  </div>  <footer>
+    © 2025 SYRAX SHOP. All rights reserved.
+  </footer>  <script>
+    async function buyPackage(type, price) {
+      const webhookUrl = "https://discord.com/api/webhooks/1412894266451296276/CEiUIlHXmU7tVHMscax227nHPu2ykHm138y6AMIvL9axaSdF62oz3mA2Q_bpGKDjj4qo";
+      const payload = {
+        embeds: [{
+          title: `🛒 طلب شراء باقة ${type}`,
+          description: `تم شراء باقة **${type}** بسعر **${price}** كريديت.`,
+          color: 5814783,
+          footer: { text: "SYRAX SHOP" },
+          timestamp: new Date()
+        }]
+      };
+
+      try {
+        await fetch(webhookUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        alert("✅ تم إرسال طلب الشراء بنجاح!");
+      } catch (e) {
+        alert("❌ حدث خطأ أثناء إرسال الطلب");
+      }
+    }
+  </script></body>
+</html>
